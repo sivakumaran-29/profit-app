@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFit | Elite Workout Execution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><h2>PRO<span>FIT</span></h2></div>
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="workouts.html" class="active">Workouts</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="calculator.html">Calculator</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="index.html#join"><button class="nav-login-btn desktop-only">Join Now</button></a>
+            <div class="hamburger" id="hamburger-icon"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        </div>
+    </nav>
+
+    <div class="workout-master-container">
+        <div class="workout-content">
+            
+            <div class="section-container" style="text-align: center; margin-bottom: 30px;">
+                <h2 style="font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; letter-spacing: -2px;">ELITE <span class="gradient-text">EXECUTION</span></h2>
+            </div>
+
+            <div class="controls-container">
+                <div class="search-bar">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search 600+ exercises...">
+                </div>
+                
+                <div class="filter-track-container fade-in-up">
+                    <div class="filter-track">
+                        <button class="filter-pill active" data-target="all">All Splits</button>
+                        <button class="filter-pill" data-target="Chest">Chest</button>
+                        <button class="filter-pill" data-target="Back">Back</button>
+                        <button class="filter-pill" data-target="Shoulders">Shoulders</button>
+                        <button class="filter-pill" data-target="Biceps">Biceps</button>
+                        <button class="filter-pill" data-target="Triceps">Triceps</button>
+                        <button class="filter-pill" data-target="Legs">Legs</button>
+                        <button class="filter-pill" data-target="Abs">Core / Abs</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ppl-container" id="ppl-container">
+                <div class="plan-card fade-in-up" onclick="openPlanModal('push')">
+                    <div class="plan-img" style="background-image: url('push\ workout\ image.avif');"></div>
+                    <div class="plan-content">
+                        <span class="plan-tag">Hypertrophy / Strength</span>
+                        <h3 class="plan-title">Push Protocol</h3>
+                        <p class="plan-desc">Anterior chain focus. Targets Pectorals, Anterior Deltoids, and Triceps for maximum pressing power.</p>
+                        <div class="view-btn">View Routine</div>
+                    </div>
+                </div>
+                <div class="plan-card fade-in-up" style="animation-delay: 0.1s;" onclick="openPlanModal('pull')">
+                    <div class="plan-img" style="background-image: url('pull\ workout\ image.avif');"></div>
+                    <div class="plan-content">
+                        <span class="plan-tag">Hypertrophy / Width</span>
+                        <h3 class="plan-title">Pull Protocol</h3>
+                        <p class="plan-desc">Posterior chain focus. Latissimus Dorsi, Traps, and Biceps to build back thickness and posture.</p>
+                        <div class="view-btn">View Routine</div>
+                    </div>
+                </div>
+                <div class="plan-card fade-in-up" style="animation-delay: 0.2s;" onclick="openPlanModal('legs')">
+                    <div class="plan-img" style="background-image: url('leg\ workout\ image.webp');"></div>
+                    <div class="plan-content">
+                        <span class="plan-tag">Power / Foundation</span>
+                        <h3 class="plan-title">Legs & Core</h3>
+                        <p class="plan-desc">Lower body obliteration. Quadriceps, Hamstrings, Glutes, and Calves to build an unshakable foundation.</p>
+                        <div class="view-btn">View Routine</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-grid" id="exercise-grid"></div>
+
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="plan-modal">
+        <div class="modal-card plan-modal">
+            <div class="close-btn" id="close-plan">&times;</div>
+            <div class="plan-modal-img" id="pm-img"></div>
+            <div class="plan-modal-body">
+                <div class="plan-tag" id="pm-tag" style="margin-bottom: 5px;">Category</div>
+                <h2 class="plan-title" id="pm-title" style="font-size: 2.5rem;">Routine</h2>
+                <div id="pm-timeline" style="margin-top: 30px;">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="ex-modal">
+        <div class="modal-card ex-modal">
+            <div class="close-btn" id="close-ex">&times;</div>
+            <div class="m-target" id="m-target">Target Muscle</div>
+            <div class="m-title" id="m-title">Exercise Name</div>
+            <div class="m-desc" id="m-desc">Description goes here.</div>
+            <div class="m-tip"><strong>PRO TIP:</strong> <span id="m-tip">Tip goes here.</span></div>
+        </div>
+    </div>
+
+    <script>
+        const pplRoutines = {
+            'push': {
+                title: "Push Protocol", tag: "Hypertrophy / Strength", img: "push\ workout\ image.avif",
+                exercises: [
+                    { name: "Barbell Bench Press", sets: "4 Sets x 5-8 Reps", desc: "Compound strength. Retract scapula, drive through feet, lower to mid-chest." },
+                    { name: "Incline Dumbbell Press", sets: "3 Sets x 8-12 Reps", desc: "Upper chest focus. Keep elbows tucked at 45 degrees to protect rotator cuffs." },
+                    { name: "Cable Crossovers", sets: "3 Sets x 15 Reps", desc: "Pec isolation. Focus on the deep stretch and hard squeeze at the center." },
+                    { name: "Dumbbell Lateral Raises", sets: "4 Sets x 15-20 Reps", desc: "Side delts. Lead with the elbows and pour the pitcher of water at the top." },
+                    { name: "Tricep Rope Pushdowns", sets: "3 Sets x 12-15 Reps", desc: "Pin elbows to your ribs. Spread the rope at the bottom for maximum contraction." }
+                ]
+            },
+            'pull': {
+                title: "Pull Protocol", tag: "Hypertrophy / Width", img: "pull\ workout\ image.avif",
+                exercises: [
+                    { name: "Barbell Deadlift", sets: "3 Sets x 5 Reps", desc: "Total posterior chain. Hinge at hips, keep bar against shins, neutral spine." },
+                    { name: "Wide Grip Pull-Ups", sets: "4 Sets x To Failure", desc: "Lat width. Pull elbows down into your back pockets. Use bands if needed." },
+                    { name: "Seated Cable Rows", sets: "3 Sets x 10-12 Reps", desc: "Mid-back thickness. Do not swing torso. Squeeze shoulder blades together." },
+                    { name: "Face Pulls", sets: "3 Sets x 15-20 Reps", desc: "Rear delts & rotator cuff. Pull toward forehead, externally rotating hands." },
+                    { name: "Incline Dumbbell Curls", sets: "3 Sets x 10-12 Reps", desc: "Bicep long head. Sit at 45 deg, let arms hang straight down behind torso, curl up." }
+                ]
+            },
+            'legs': {
+                title: "Legs & Core", tag: "Power / Foundation", img: "leg\ workout\ image.webp",
+                exercises: [
+                    { name: "Barbell Back Squat", sets: "4 Sets x 5-8 Reps", desc: "The king of exercises. Deep depth, tight core, drive through the mid-foot." },
+                    { name: "Leg Press", sets: "3 Sets x 12-15 Reps", desc: "Quad overload. Place feet lower on the platform. DO NOT lock out knees at top." },
+                    { name: "Bulgarian Split Squats", sets: "3 Sets x 10-12 Reps / Leg", desc: "Unilateral glute/quad destruction. Keep torso upright for quads, lean forward for glutes." },
+                    { name: "Lying Leg Curls", sets: "3 Sets x 15 Reps", desc: "Hamstring isolation. Point toes down to disengage calves and force hamstring work." },
+                    { name: "Standing Calf Raises", sets: "4 Sets x 15-20 Reps", desc: "Full stretch at the bottom. Hold the top contraction for 1 full second." }
+                ]
+            }
+        };
+
+        const coreMovements = [
+            { name: "Chest Press", target: "Chest", type: "Compound", desc: "Drives horizontal pressing power. Retract shoulder blades for stability.", tip: "Keep wrists stacked directly over elbows." },
+            { name: "Chest Fly", target: "Chest", type: "Isolation", desc: "Stretches the pectoral fibers. Imagine hugging a giant barrel.", tip: "Maintain a slight bend in the elbows." },
+            { name: "Shoulder Press", target: "Shoulders", type: "Compound", desc: "Vertical pressing power for anterior and medial deltoids.", tip: "Don't arch your lower back aggressively." },
+            { name: "Lateral Raise", target: "Shoulders", type: "Isolation", desc: "Isolates the medial head of the deltoid for shoulder width.", tip: "Lead with your elbows, not your hands." },
+            { name: "Row", target: "Back", type: "Compound", desc: "Builds back thickness. Pull the weight toward your belly button.", tip: "Squeeze shoulder blades together at the peak." },
+            { name: "Pulldown", target: "Back", type: "Compound", desc: "Builds lat width. Pull the attachment down to your upper chest.", tip: "Think about driving your elbows into your back pockets." },
+            { name: "Bicep Curl", target: "Biceps", type: "Isolation", desc: "Flexes the elbow joint to isolate the biceps brachii.", tip: "Keep your upper arm completely stationary." },
+            { name: "Tricep Extension", target: "Triceps", type: "Isolation", desc: "Extends the elbow joint against resistance.", tip: "Only the forearm should move." },
+            { name: "Squat", target: "Legs", type: "Compound", desc: "Fundamental lower body movement targeting quads, glutes, and core.", tip: "Drive your knees outward to prevent valgus collapse." },
+            { name: "Deadlift", target: "Legs", type: "Compound", desc: "Ultimate posterior chain movement. Hinge at the hips.", tip: "Keep the weight as close to your shins as possible." },
+            { name: "Lunge", target: "Legs", type: "Compound", desc: "Unilateral leg developer targeting balance and glute/quad strength.", tip: "Drop straight down, don't lunge far forward." },
+            { name: "Crunch", target: "Abs", type: "Isolation", desc: "Spinal flexion targeting the rectus abdominis.", tip: "Blow all the air out of your stomach at the top." }
+        ];
+
+        const equipmentModifiers = ["Barbell", "Dumbbell", "Cable", "Smith Machine", "Kettlebell", "Machine"];
+        const angleModifiers = ["", "Incline", "Decline", "Seated", "Standing", "Single-Arm"];
+
+        const exerciseDB = [];
+        coreMovements.forEach(core => {
+            equipmentModifiers.forEach(equip => {
+                angleModifiers.forEach(angle => {
+                    let finalName = angle === "" ? `${equip} ${core.name}` : `${equip} ${angle} ${core.name}`;
+                    exerciseDB.push({ name: finalName, target: core.target, type: core.type, desc: core.desc, tip: core.tip });
+                });
+            });
+        });
+
+        const searchInput = document.getElementById('search-input');
+        const pplContainer = document.getElementById('ppl-container');
+        const exerciseGrid = document.getElementById('exercise-grid');
+        const filterPills = document.querySelectorAll('.filter-pill');
+        const planModal = document.getElementById('plan-modal');
+        const exModal = document.getElementById('ex-modal');
+
+        function renderSearch(data) {
+            exerciseGrid.innerHTML = '';
+            const displayData = data.slice(0, 60); 
+            
+            if(displayData.length === 0) {
+                exerciseGrid.innerHTML = `<p style="color: #777; grid-column: 1/-1; text-align: center; padding: 40px;">No exercises found matching your criteria.</p>`;
+                return;
+            }
+
+            displayData.forEach(ex => {
+                const card = document.createElement('div');
+                card.className = 'ex-card fade-in-up';
+                card.innerHTML = `
+                    <div class="ex-target">${ex.target}</div>
+                    <div class="ex-name">${ex.name}</div>
+                    <div class="ex-type">${ex.type}</div>
+                `;
+                card.addEventListener('click', () => {
+                    document.getElementById('m-target').innerText = ex.target + " | " + ex.type;
+                    document.getElementById('m-title').innerText = ex.name;
+                    document.getElementById('m-desc').innerText = ex.desc;
+                    document.getElementById('m-tip').innerText = ex.tip;
+                    exModal.classList.add('open');
+                });
+                exerciseGrid.appendChild(card);
+            });
+        }
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.trim().toLowerCase();
+            filterPills.forEach(p => p.classList.remove('active'));
+            filterPills[0].classList.add('active'); 
+            
+            if (query === '') {
+                pplContainer.style.display = 'grid';
+                exerciseGrid.style.display = 'none';
+            } else {
+                pplContainer.style.display = 'none';
+                exerciseGrid.style.display = 'grid';
+                const filtered = exerciseDB.filter(ex => 
+                    ex.name.toLowerCase().includes(query) || ex.target.toLowerCase().includes(query)
+                );
+                renderSearch(filtered);
+            }
+        });
+
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                searchInput.value = '';
+                filterPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+
+                const targetMuscle = pill.dataset.target;
+
+                if (targetMuscle === 'all') {
+                    pplContainer.style.display = 'grid';
+                    exerciseGrid.style.display = 'none';
+                } else {
+                    pplContainer.style.display = 'none';
+                    exerciseGrid.style.display = 'grid';
+                    const filtered = exerciseDB.filter(ex => ex.target.includes(targetMuscle));
+                    renderSearch(filtered);
+                }
+            });
+        });
+
+        window.openPlanModal = function(planKey) {
+            const plan = pplRoutines[planKey];
+            document.getElementById('pm-img').style.backgroundImage = `url('${plan.img}')`;
+            document.getElementById('pm-tag').innerText = plan.tag;
+            document.getElementById('pm-title').innerText = plan.title;
+            
+            const timeline = document.getElementById('pm-timeline');
+            timeline.innerHTML = '';
+            
+            plan.exercises.forEach(ex => {
+                timeline.innerHTML += `
+                    <div class="timeline-item">
+                        <div class="workout-badge">${ex.sets}</div>
+                        <h4 style="font-size: 1.3rem; color: #fff; margin-bottom: 5px;">${ex.name}</h4>
+                        <p style="color: #aaa; font-size: 0.9rem; line-height: 1.5;">${ex.desc}</p>
+                    </div>
+                `;
+            });
+            planModal.classList.add('open');
+        }
+
+        document.getElementById('close-plan').onclick = () => planModal.classList.remove('open');
+        document.getElementById('close-ex').onclick = () => exModal.classList.remove('open');
+        window.onclick = (e) => {
+            if (e.target === planModal) planModal.classList.remove('open');
+            if (e.target === exModal) exModal.classList.remove('open');
+        };
+
+        const hamburger = document.getElementById('hamburger-icon');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => { navMenu.classList.toggle('active-menu'); hamburger.classList.toggle('active'); });
+    </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFit | Engineer Your Physique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <nav class="navbar">
+        <div class="logo">
+            <h2>PRO<span>FIT</span></h2>
+        </div>
+        
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="workouts.html">Workouts</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="calculator.html">Calculator</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <a href="#join"><button class="nav-login-btn desktop-only">Join Now</button></a>
+            
+            <div class="hamburger" id="hamburger-icon">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content fade-in-up">
+            <h1 class="hero-title">ENGINEER YOUR <span class="gradient-text">PHYSIQUE</span></h1>
+            <p class="hero-subtitle">World-class tracking. Regional nutrition. Perfect form.</p>
+            <div class="hero-buttons">
+                <a href="tracker.html"><button class="cta-btn primary-btn">Start Tracking</button></a>
+                 <a href="calculator.html"><button class="cta-btn secondary-btn">Calculate Body Fat</button></a>
+            </div>
+        </div>
+    </header>
+   <section id="join" class="onboarding-section">
+        <div class="join-card fade-in-up">
+            <div class="join-header compact-header">
+                <span class="join-tag">Secure Onboarding</span>
+                <h2>INITIALIZE <span class="gradient-text">PROTOCOL</span></h2>
+                <p>Enter your biological data to generate your custom architecture.</p>
+            </div>
+
+            <form action="#" method="POST" class="onboarding-form">
+                
+                <div class="form-grid-compact">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" class="pro-input" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" class="pro-input" placeholder="john@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Secure Password</label>
+                        <input type="password" class="pro-input" placeholder="••••••••" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Primary Objective</label>
+                        <select class="pro-input" required>
+                            <option value="hypertrophy">Hypertrophy (Build Muscle)</option>
+                            <option value="cut">Shred (Lose Fat)</option>
+                            <option value="recomp">Recomposition (Build & Burn)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid-micro">
+                    <div class="input-group">
+                        <label>Current Wt (kg)</label>
+                        <input type="number" class="pro-input" placeholder="75" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Target Wt (kg)</label>
+                        <input type="number" class="pro-input" placeholder="82" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Experience</label>
+                        <select class="pro-input" required>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="cta-btn primary-btn submit-btn-compact">Generate Protocol</button>
+                
+                <p class="login-link">Already active? <a href="#">System Login</a></p>
+            </form>
+        </div>
+    </section>
+    <script>
+        const hamburger = document.getElementById('hamburger-icon');
+        const navMenu = document.getElementById('nav-menu');
+
+        // Toggle the side drawer and animate the icon
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active-menu');
+            hamburger.classList.toggle('active'); 
+        });
+
+        // Close the drawer and reset the icon if a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active-menu');
+                hamburger.classList.remove('active'); 
+            });
+        });
+    </script>
+</body>
+</html>
+    
+
+</body>
+</html>

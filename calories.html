@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFit | Daily Insights</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><h2>PRO<span>FIT</span></h2></div>
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="workouts.html">Workouts</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="calories.html" class="active">Insights</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="index.html#join"><button class="nav-login-btn desktop-only">Join Now</button></a>
+            <div class="hamburger" id="hamburger-icon"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        </div>
+    </nav>
+
+    <div class="dashboard-page">
+        <div class="section-container" style="text-align: center; margin-bottom: 30px;">
+            <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; letter-spacing: -2px;">DAILY <span class="gradient-text">INSIGHTS</span></h2>
+            <p style="color: #aaa; margin-top: 5px;">Your personalized biological telemetry.</p>
+        </div>
+
+        <div class="telemetry-bar fade-in-up">
+            <div class="tel-stats-group">
+                <div class="tel-stat">
+                    <span class="tel-label">Current Wt</span>
+                    <div class="tel-val" id="disp-curr-wt">0 <span>kg</span></div>
+                </div>
+                <div class="tel-stat">
+                    <span class="tel-label">Target Wt</span>
+                    <div class="tel-val" id="disp-targ-wt" style="color: var(--accent-color);">0 <span>kg</span></div>
+                </div>
+            </div>
+            <div>
+                <button class="edit-profile-btn" onclick="clearDiary()" style="border-color: #ff4444; color: #ff4444; margin-right: 10px;">Reset Day</button>
+                <button class="edit-profile-btn" onclick="openProfileModal()">⚙️ Settings</button>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <div class="budget-card fade-in-up" style="animation-delay: 0.1s;">
+                <div class="budget-stat">
+                    <span class="b-label">Base Goal</span>
+                    <span class="b-val" id="budget-goal">0</span>
+                </div>
+                
+                <div class="cal-ring-wrapper">
+                    <svg class="cal-ring-svg" viewBox="0 0 180 180">
+                        <circle class="cal-ring-bg" cx="90" cy="90" r="80"></circle>
+                        <circle class="cal-ring-fill" id="cal-circle" cx="90" cy="90" r="80"></circle>
+                    </svg>
+                    <div class="ring-center-text">
+                        <h3 id="budget-remaining">0</h3>
+                        <span id="budget-status">Remaining</span>
+                    </div>
+                </div>
+
+                <div class="budget-stat">
+                    <span class="b-label">Food</span>
+                    <span class="b-val" id="budget-food" style="color: var(--accent-color);">0</span>
+                </div>
+            </div>
+
+            <div class="macro-cards-container fade-in-up" style="animation-delay: 0.2s;">
+                <div class="macro-mini-card">
+                    <div class="m-mini-header">
+                        <span class="m-mini-title" style="color: #33b5e5;">Protein</span>
+                        <span class="m-mini-val" id="val-pro">0 / 0g</span>
+                    </div>
+                    <div class="m-mini-track"><div class="m-mini-fill fill-pro" id="bar-pro"></div></div>
+                </div>
+                <div class="macro-mini-card">
+                    <div class="m-mini-header">
+                        <span class="m-mini-title" style="color: #ffbb33;">Carbs</span>
+                        <span class="m-mini-val" id="val-carb">0 / 0g</span>
+                    </div>
+                    <div class="m-mini-track"><div class="m-mini-fill fill-carb" id="bar-carb"></div></div>
+                </div>
+                <div class="macro-mini-card">
+                    <div class="m-mini-header">
+                        <span class="m-mini-title" style="color: #ff4444;">Fats</span>
+                        <span class="m-mini-val" id="val-fat">0 / 0g</span>
+                    </div>
+                    <div class="m-mini-track"><div class="m-mini-fill fill-fat" id="bar-fat"></div></div>
+                </div>
+            </div>
+
+            <div class="diary-cards-container fade-in-up" id="meal-blocks-container" style="animation-delay: 0.3s;">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="profile-modal-overlay">
+        <div class="modal-card profile-modal">
+            <div class="close-btn" id="close-profile-modal">&times;</div>
+            <div class="modal-header">
+                <div class="food-cat" style="margin-bottom: 5px;">System Configuration</div>
+                <div class="modal-title">Edit Targets</div>
+                <p style="color:#aaa; font-size: 0.85rem; margin-top:10px;">Enter your weights. Leave the Macros blank and our engine will auto-calculate them for you based on your goal.</p>
+            </div>
+            
+            <div class="profile-grid">
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Current Weight (kg)</label>
+                    <input type="number" id="inp-curr-wt" class="pro-input" placeholder="e.g. 75">
+                </div>
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Target Weight (kg)</label>
+                    <input type="number" id="inp-targ-wt" class="pro-input" placeholder="e.g. 80">
+                </div>
+                <div class="input-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+                    <label>Daily Calorie Goal (kcal)</label>
+                    <input type="number" id="inp-cals" class="pro-input" placeholder="Auto-calculated if blank">
+                </div>
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label style="color: #33b5e5;">Protein Goal (g)</label>
+                    <input type="number" id="inp-pro" class="pro-input" placeholder="Auto">
+                </div>
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label style="color: #ffbb33;">Carbs Goal (g)</label>
+                    <input type="number" id="inp-carb" class="pro-input" placeholder="Auto">
+                </div>
+                <div class="input-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+                    <label style="color: #ff4444;">Fats Goal (g)</label>
+                    <input type="number" id="inp-fat" class="pro-input" placeholder="Auto">
+                </div>
+            </div>
+            
+            <button class="cta-btn primary-btn" style="width: 100%; margin-top: 10px;" onclick="saveProfile()">Save Architecture</button>
+        </div>
+    </div>
+
+    <script>
+        const hamburger = document.getElementById('hamburger-icon');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => { navMenu.classList.toggle('active-menu'); hamburger.classList.toggle('active'); });
+
+        const MEALS = ['breakfast', 'lunch', 'snacks', 'dinner'];
+        
+        function getProfile() {
+            return JSON.parse(localStorage.getItem('profit_profile')) || { 
+                currWt: 75, targWt: 75, cals: 2000, pro: 150, carb: 200, fat: 60 
+            };
+        }
+
+        const profileModal = document.getElementById('profile-modal-overlay');
+
+        function openProfileModal() {
+            const p = getProfile();
+            document.getElementById('inp-curr-wt').value = p.currWt;
+            document.getElementById('inp-targ-wt').value = p.targWt;
+            document.getElementById('inp-cals').value = p.cals;
+            document.getElementById('inp-pro').value = p.pro;
+            document.getElementById('inp-carb').value = p.carb;
+            document.getElementById('inp-fat').value = p.fat;
+            profileModal.classList.add('open');
+        }
+
+        function saveProfile() {
+            let currWt = parseFloat(document.getElementById('inp-curr-wt').value) || 75;
+            let targWt = parseFloat(document.getElementById('inp-targ-wt').value) || 75;
+            
+            let maintenance = currWt * 24 * 1.2; 
+            let estCals = maintenance;
+            
+            if(targWt < currWt) estCals -= 500; 
+            else if(targWt > currWt) estCals += 500; 
+
+            estCals = Math.round(estCals);
+            let autoPro = Math.round(targWt * 2.2); 
+            let autoFat = Math.round(targWt * 1.0); 
+            let autoCarb = Math.round((estCals - (autoPro*4) - (autoFat*9)) / 4);
+
+            const newProfile = {
+                currWt: currWt,
+                targWt: targWt,
+                cals: document.getElementById('inp-cals').value || estCals,
+                pro: document.getElementById('inp-pro').value || autoPro,
+                carb: document.getElementById('inp-carb').value || autoCarb,
+                fat: document.getElementById('inp-fat').value || autoFat
+            };
+            
+            localStorage.setItem('profit_profile', JSON.stringify(newProfile));
+            profileModal.classList.remove('open');
+            loadApp(); 
+        }
+
+        document.getElementById('close-profile-modal').addEventListener('click', () => profileModal.classList.remove('open'));
+
+        function loadApp() {
+            const profile = getProfile();
+            
+            document.getElementById('disp-curr-wt').innerHTML = `${profile.currWt} <span>kg</span>`;
+            document.getElementById('disp-targ-wt').innerHTML = `${profile.targWt} <span>kg</span>`;
+
+            let diary = JSON.parse(localStorage.getItem('profit_diary')) || { breakfast: [], lunch: [], snacks: [], dinner: [] };
+
+            let totalCal = 0, totalPro = 0, totalCarb = 0, totalFat = 0;
+            const container = document.getElementById('meal-blocks-container');
+            container.innerHTML = '';
+
+            // GENERATE PREMIUM MEAL CARDS
+            MEALS.forEach(meal => {
+                const foods = diary[meal] || [];
+                let mealCal = 0;
+                let foodHtml = '';
+
+                foods.forEach((food, index) => {
+                    mealCal += food.cal; totalCal += food.cal;
+                    totalPro += parseFloat(food.pro); totalCarb += parseFloat(food.carb); totalFat += parseFloat(food.fat);
+                    foodHtml += `
+                        <li class="p-food-item">
+                            <div class="p-food-info">
+                                <div class="p-food-name">${food.name}</div>
+                                <div class="p-food-macros">Pro: ${food.pro}g • Carb: ${food.carb}g • Fat: ${food.fat}g</div>
+                            </div>
+                            <div class="p-food-right">
+                                <div class="p-food-cal">${food.cal} kcal</div>
+                                <button class="delete-btn" onclick="removeFood('${meal}', ${index})">&times;</button>
+                            </div>
+                        </li>`;
+                });
+
+                container.innerHTML += `
+                    <div class="premium-meal-card">
+                        <div class="p-meal-header">
+                            <div class="p-meal-title">${meal}</div>
+                            <div class="p-meal-cals">${mealCal} kcal</div>
+                        </div>
+                        <ul class="p-food-list">${foodHtml}</ul>
+                        <a href="tracker.html" class="p-add-food-btn">+ Add Food</a>
+                    </div>`;
+            });
+
+            // UPDATE BUDGET UI
+            document.getElementById('budget-goal').innerText = profile.cals;
+            document.getElementById('budget-food').innerText = Math.round(totalCal);
+            
+            let remaining = profile.cals - Math.round(totalCal);
+            const remainingText = document.getElementById('budget-remaining');
+            const statusText = document.getElementById('budget-status');
+            const calCircle = document.getElementById('cal-circle');
+
+            if(remaining >= 0) {
+                remainingText.innerText = remaining;
+                remainingText.style.color = "#fff";
+                statusText.innerText = "Remaining";
+                calCircle.style.stroke = "var(--accent-color)";
+            } else {
+                remainingText.innerText = Math.abs(remaining);
+                remainingText.style.color = "#ff4444";
+                statusText.innerText = "Over Goal";
+                calCircle.style.stroke = "#ff4444"; // Turn ring red if over budget
+            }
+
+            // UPDATE MACRO UI
+            document.getElementById('val-pro').innerText = `${Math.round(totalPro)} / ${profile.pro}g`;
+            document.getElementById('val-carb').innerText = `${Math.round(totalCarb)} / ${profile.carb}g`;
+            document.getElementById('val-fat').innerText = `${Math.round(totalFat)} / ${profile.fat}g`;
+
+            // ANIMATE RINGS & BARS
+            setTimeout(() => {
+                const targetCals = profile.cals > 0 ? profile.cals : 1;
+                // Circle math: Circumference is 502 for r=80.
+                const calPercent = Math.min(totalCal / targetCals, 1);
+                const dashOffset = 502 - (502 * calPercent); 
+                calCircle.style.strokeDashoffset = dashOffset;
+
+                document.getElementById('bar-pro').style.width = `${Math.min((totalPro / (profile.pro || 1)) * 100, 100)}%`;
+                document.getElementById('bar-carb').style.width = `${Math.min((totalCarb / (profile.carb || 1)) * 100, 100)}%`;
+                document.getElementById('bar-fat').style.width = `${Math.min((totalFat / (profile.fat || 1)) * 100, 100)}%`;
+            }, 100); 
+        }
+
+        window.removeFood = function(meal, index) {
+            let diary = JSON.parse(localStorage.getItem('profit_diary'));
+            diary[meal].splice(index, 1);
+            localStorage.setItem('profit_diary', JSON.stringify(diary));
+            loadApp();
+        }
+
+        window.clearDiary = function() {
+            if(confirm("Clear entire diary for today?")) {
+                localStorage.setItem('profit_diary', JSON.stringify({ breakfast: [], lunch: [], snacks: [], dinner: [] }));
+                loadApp();
+            }
+        }
+
+        window.onload = loadApp;
+    </script>
+</body>
+</html>

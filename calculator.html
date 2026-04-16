@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFit | Body Fat Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+    
+    <style>
+        /* --- 1. RESPONSIVE SCROLL FIX & NAVBAR BUFFER --- */
+        body {
+            overflow-x: hidden; 
+            overflow-y: auto; 
+        }
+        
+        .standalone-page {
+            min-height: 100vh; 
+            height: auto; 
+            /* Buffer so title NEVER hides under navbar */
+            padding-top: calc(var(--nav-height) + 30px); 
+            padding-bottom: 50px;
+            overflow: visible; 
+        }
+
+        .calc-section {
+            padding: 0 20px; 
+            border-top: none;
+        }
+
+        .section-header {
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 6vw, 2.8rem); 
+            margin-bottom: 5px;
+        }
+
+        /* --- 2. LAYOUT --- */
+        .calc-wrapper {
+            display: flex;
+            gap: 30px;
+            align-items: stretch;
+            flex-wrap: nowrap; 
+            width: 100%;
+            max-width: 900px; 
+            margin: 0 auto;
+        }
+
+        .calc-card {
+            flex: 1.2; 
+            padding: 35px;
+            background: rgba(17, 17, 17, 0.6); 
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .input-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* --- 3. EXACT IMAGE RESULT CARD --- */
+        .result-card {
+            flex: 0.8; 
+            padding: 40px 30px;
+            background: rgba(5, 5, 5, 0.7); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 1px solid rgba(191, 255, 0, 0.25); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result-card h3 {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .result-number {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            font-size: clamp(3rem, 10vw, 5rem); 
+            font-weight: 900;
+            color: var(--text-main);
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .percent-sign {
+            font-size: clamp(2rem, 7vw, 4rem); 
+            margin-left: 5px;
+        }
+
+        .meter-container {
+            width: 100%;
+            max-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%; 
+            background: var(--accent-color);
+            border-radius: 10px;
+            transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .result-status {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* --- 4. THE DROP-DOWN AESTHETIC UPGRADE --- */
+        select.pro-input {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bfff00' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 18px;
+            padding-right: 45px; 
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        select.pro-input:hover {
+            background-color: rgba(255, 255, 255, 0.08); 
+            border-color: rgba(191, 255, 0, 0.5); 
+        }
+        
+        select.pro-input option {
+            background-color: #111111;
+            color: #ffffff;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* --- 5. KILL THE UGLY NUMBER SPINNERS --- */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* =========================================
+           6. THE ALL-DEVICE RESPONSIVE BREAKPOINTS
+           ========================================= */
+
+        /* Tablets and smaller laptops */
+        @media (max-width: 900px) {
+            .calc-wrapper {
+                flex-direction: column; 
+            }
+            .result-card {
+                padding: 50px 30px; 
+            }
+        }
+
+        /* Mobile Phones */
+        @media (max-width: 600px) {
+            .standalone-page {
+                padding-top: 120px; 
+            }
+            .calc-card {
+                padding: 25px 20px; 
+            }
+            .input-row {
+                flex-direction: column; 
+                gap: 0; 
+            }
+            .input-group {
+                margin-bottom: 15px;
+            }
+            .cta-btn {
+                width: 100%; 
+                padding: 15px;
+            }
+        }
+
+        /* NOTE: Ensure your main style.css contains the code for:
+           1. .gradient-text (with padding-right: 5px to prevent clipping)
+           2. .hamburger & .nav-links.active-menu (for the mobile dropdown)
+        */
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <h2>PRO<span>FIT</span></h2>
+        </div>
+        
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="workouts.html">Workouts</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="calculator.html" class="active">Calculator</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <a href="index.html#join"><button class="nav-login-btn desktop-only">Join Now</button></a>
+            
+            <div class="hamburger" id="hamburger-icon">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="calc-section standalone-page">
+        <div class="section-container">
+            <div class="section-header fade-in-up">
+                <h2>PRO-GRADE <span class="gradient-text">CALCULATOR</span></h2>
+                <p>Industry-standard U.S. Navy Circumference Method.</p>
+            </div>
+
+            <div class="calc-wrapper fade-in-up">
+                
+                <div class="calc-card">
+                    <form id="bf-form">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" class="pro-input">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="height">Height (cm)</label>
+                                <input type="number" id="height" class="pro-input" placeholder="e.g. 180" min="50" max="300">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="neck">Neck (cm)</label>
+                                <input type="number" id="neck" class="pro-input" placeholder="e.g. 40" min="20" max="100">
+                            </div>
+                            <div class="input-group">
+                                <label for="waist">Abdomen (cm)</label>
+                                <input type="number" id="waist" class="pro-input" placeholder="e.g. 85" min="40" max="250">
+                            </div>
+                        </div>
+
+                        <div class="input-group" id="hip-group" style="display: none;">
+                            <label for="hip">Hips (cm) <span class="label-muted">- Females Only</span></label>
+                            <input type="number" id="hip" class="pro-input" placeholder="e.g. 95" min="40" max="250">
+                        </div>
+
+                        <button type="button" id="calculate-btn" class="cta-btn primary-btn calc-submit-btn">Calculate Body Fat</button>
+                    </form>
+                </div>
+
+                <div class="result-card">
+                    <h3>ESTIMATED BODY FAT</h3>
+                    <div class="result-number">
+                        <span id="bf-result">--</span><span class="percent-sign">%</span>
+                    </div>
+                    
+                    <div class="meter-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="bf-fill"></div>
+                        </div>
+                    </div>
+
+                    <p id="bf-category" class="result-status">Awaiting metrics...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // --- STRICT INPUT CONTROL ---
+        const numberInputs = document.querySelectorAll('input[type="number"]');
+        numberInputs.forEach(input => {
+            input.addEventListener('keydown', function(e) {
+                if (e.key === '-' || e.key === '+' || e.key === 'e' || e.key === 'E') {
+                    e.preventDefault();
+                }
+            });
+            
+            input.addEventListener('paste', function(e) {
+                const pastedData = e.clipboardData.getData('text');
+                if (pastedData.includes('-') || pastedData.includes('e')) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // --- CALCULATOR LOGIC ---
+        const genderSelect = document.getElementById('gender');
+        const hipGroup = document.getElementById('hip-group');
+        const calculateBtn = document.getElementById('calculate-btn');
+        const resultText = document.getElementById('bf-result');
+        const categoryText = document.getElementById('bf-category');
+        const progressFill = document.getElementById('bf-fill');
+
+        genderSelect.addEventListener('change', function() {
+            if (genderSelect.value === 'female') {
+                hipGroup.style.display = 'flex';
+            } else {
+                hipGroup.style.display = 'none';
+            }
+        });
+
+        function showError(message) {
+            categoryText.innerText = message;
+            categoryText.style.color = "#ff4444"; 
+            resultText.innerText = "--";
+            progressFill.style.width = "0%";
+        }
+
+        calculateBtn.addEventListener('click', function() {
+            const gender = genderSelect.value;
+            const height = parseFloat(document.getElementById('height').value);
+            const neck = parseFloat(document.getElementById('neck').value);
+            const waist = parseFloat(document.getElementById('waist').value);
+            const hip = parseFloat(document.getElementById('hip').value);
+
+            if (!height || !neck || !waist) {
+                return showError("Please enter all required measurements.");
+            }
+
+            if (height < 50 || height > 300) return showError("Invalid height.");
+            if (neck < 20 || neck > 100) return showError("Invalid neck.");
+            if (waist < 40 || waist > 250) return showError("Invalid waist.");
+            
+            if (gender === 'female') {
+                if (!hip) return showError("Please enter hip measurement.");
+                if (hip < 40 || hip > 250) return showError("Invalid hip.");
+            }
+
+            if (waist <= neck) {
+                return showError("Error: Waist must be larger than neck.");
+            }
+
+            let bodyFat = 0;
+
+            if (gender === 'male') {
+                bodyFat = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(height)) - 450;
+            } else {
+                bodyFat = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(height)) - 450;
+            }
+
+            if (isNaN(bodyFat) || bodyFat < 0) {
+                return showError("Invalid proportions. Check inputs.");
+            }
+
+            bodyFat = bodyFat.toFixed(1);
+
+            resultText.innerText = bodyFat;
+            
+            let fillPercentage = bodyFat > 40 ? 40 : bodyFat; 
+            progressFill.style.width = (fillPercentage / 40) * 100 + "%";
+
+            if (gender === 'male') {
+                if (bodyFat < 6) { categoryText.innerText = "Essential Fat"; categoryText.style.color = "#ff4444"; }
+                else if (bodyFat <= 13) { categoryText.innerText = "Athlete Level"; categoryText.style.color = "var(--accent-color)"; }
+                else if (bodyFat <= 17) { categoryText.innerText = "Fitness Level"; categoryText.style.color = "var(--accent-color)"; }
+                else if (bodyFat <= 24) { categoryText.innerText = "Average"; categoryText.style.color = "#ffbb33"; }
+                else { categoryText.innerText = "Above Average"; categoryText.style.color = "#ff4444"; }
+            } else {
+                if (bodyFat < 14) { categoryText.innerText = "Essential Fat"; categoryText.style.color = "#ff4444"; }
+                else if (bodyFat <= 20) { categoryText.innerText = "Athlete Level"; categoryText.style.color = "var(--accent-color)"; }
+                else if (bodyFat <= 24) { categoryText.innerText = "Fitness Level"; categoryText.style.color = "var(--accent-color)"; }
+                else if (bodyFat <= 31) { categoryText.innerText = "Average"; categoryText.style.color = "#ffbb33"; }
+                else { categoryText.innerText = "Above Average"; categoryText.style.color = "#ff4444"; }
+            }
+        });
+
+        // --- MOBILE HAMBURGER MENU LOGIC ---
+        const hamburger = document.getElementById('hamburger-icon');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active-menu');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active-menu');
+            });
+        });
+    </script>
+</body>
+</html>

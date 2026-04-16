@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFit | Food Database</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><h2>PRO<span>FIT</span></h2></div>
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html" class="active">Tracker</a></li>
+            <li><a href="workouts.html">Workouts</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+            <li><a href="calories.html">Insights</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="index.html#join"><button class="nav-login-btn desktop-only">Join Now</button></a>
+            <div class="hamburger" id="hamburger-icon"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        </div>
+    </nav>
+
+    <section class="tracker-page">
+        <div class="tracker-header fade-in-up">
+            <h2>NUTRITION <span class="gradient-text">DATABASE</span></h2>
+            <p style="color: var(--text-muted); margin-top: 10px;">Search and log foods to your Daily Diary.</p>
+        </div>
+
+        <div class="controls-container fade-in-up">
+            <div class="search-bar">
+                <input type="text" id="search-input" class="search-input" placeholder="Search thousands of foods to log (e.g., 'Chicken', 'Dosa', 'Paneer')...">
+                <div class="search-suggestions" id="search-suggestions"></div>
+            </div>
+            
+            <div class="filter-chips" id="filter-container">
+                <div class="chip active-chip" data-filter="All">All</div>
+                <div class="chip" data-filter="North Indian">North Indian</div>
+                <div class="chip" data-filter="South Indian">South Indian</div>
+                <div class="chip" data-filter="Meat">Meat</div>
+                <div class="chip" data-filter="Vegan">Vegan</div>
+                <div class="chip" data-filter="Snacks">Snacks</div>
+                <div class="chip" data-filter="Beverages">Beverages</div>
+            </div>
+        </div>
+
+        <div class="diet-plans-container fade-in-up" id="diet-plans">
+            <div class="plan-card" onclick="openPlanModal('south')">
+                <div class="plan-img bg-south"></div>
+                <div class="plan-content">
+                    <span class="plan-tag">2500 Kcal Target</span>
+                    <h3 class="plan-title">South Indian Bulking</h3>
+                    <div class="plan-macros">
+                        <div class="p-macro"><span>PRO</span> 155g</div>
+                        <div class="p-macro"><span>CARB</span> 290g</div>
+                        <div class="p-macro"><span>FAT</span> 75g</div>
+                    </div>
+                    <div class="view-btn">View Full Details</div>
+                </div>
+            </div>
+            <div class="plan-card" onclick="openPlanModal('north')">
+                <div class="plan-img bg-north"></div>
+                <div class="plan-content">
+                    <span class="plan-tag">2500 Kcal Target</span>
+                    <h3 class="plan-title">North Indian Power</h3>
+                    <div class="plan-macros">
+                        <div class="p-macro"><span>PRO</span> 160g</div>
+                        <div class="p-macro"><span>CARB</span> 270g</div>
+                        <div class="p-macro"><span>FAT</span> 82g</div>
+                    </div>
+                    <div class="view-btn">View Full Details</div>
+                </div>
+            </div>
+            <div class="plan-card" onclick="openPlanModal('american')">
+                <div class="plan-img bg-american"></div>
+                <div class="plan-content">
+                    <span class="plan-tag">2500 Kcal Target</span>
+                    <h3 class="plan-title">Western Aesthetic</h3>
+                    <div class="plan-macros">
+                        <div class="p-macro"><span>PRO</span> 180g</div>
+                        <div class="p-macro"><span>CARB</span> 260g</div>
+                        <div class="p-macro"><span>FAT</span> 70g</div>
+                    </div>
+                    <div class="view-btn">View Full Details</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="food-grid" id="food-grid"></div>
+    </section>
+
+    <a href="calories.html" class="floating-view-btn fade-in-up" style="animation-delay: 0.5s;">View Daily Insights ➔</a>
+    <div id="toast" class="toast">Food logged successfully!</div>
+
+    <div class="modal-overlay" id="food-modal-overlay">
+        <div class="modal-card food-modal">
+            <div class="close-btn" id="close-food-modal">&times;</div>
+            <div class="modal-header">
+                <div class="food-cat" id="m-cat" style="margin-bottom: 5px;">Category</div>
+                <div class="modal-title" id="m-name">Food Name</div>
+                <div class="modal-cal" id="m-cal">0 <span>kcal</span></div>
+            </div>
+            
+            <div class="macro-row">
+                <div class="macro-labels"><span style="color: #33b5e5;">Protein</span><span id="m-pro">0g</span></div>
+                <div class="macro-bar-bg"><div class="macro-fill fill-pro" id="fill-pro"></div></div>
+            </div>
+            <div class="macro-row">
+                <div class="macro-labels"><span style="color: #ffbb33;">Carbohydrates</span><span id="m-carb">0g</span></div>
+                <div class="macro-bar-bg"><div class="macro-fill fill-carb" id="fill-carb"></div></div>
+            </div>
+            <div class="macro-row">
+                <div class="macro-labels"><span style="color: #ff4444;">Fats</span><span id="m-fat">0g</span></div>
+                <div class="macro-bar-bg"><div class="macro-fill fill-fat" id="fill-fat"></div></div>
+            </div>
+            
+            <div class="qty-group">
+                <label>Quantity & Unit</label>
+                <div class="qty-split-input">
+                    <input type="number" id="food-qty" value="1" min="0.1" step="0.1">
+                    <select id="food-unit">
+                        <option value="serving">Serving(s) / Portion</option>
+                        <option value="grams">Grams (g)</option>
+                        <option value="ml">Milliliters (ml)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="log-controls">
+                <select id="meal-selector" class="meal-select">
+                    <option value="breakfast">Breakfast</option>
+                    <option value="lunch">Lunch</option>
+                    <option value="dinner">Dinner</option>
+                    <option value="snacks">Snacks</option>
+                </select>
+                <button id="btn-log-food" class="log-btn">Add to Diary</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="plan-modal-overlay">
+        <div class="modal-card plan-modal">
+            <div class="close-btn" id="close-plan-modal">&times;</div>
+            <div class="plan-modal-img" id="pm-img"></div>
+            <div class="plan-modal-body">
+                <div class="modal-header" style="border:none; padding-bottom:0;">
+                    <div class="food-cat" style="margin-bottom: 5px;">2500 Kcal Daily Blueprint</div>
+                    <div class="modal-title" id="pm-title">Diet Plan Name</div>
+                </div>
+                <div id="pm-timeline"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const hamburger = document.getElementById('hamburger-icon');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => { navMenu.classList.toggle('active-menu'); hamburger.classList.toggle('active'); });
+
+        // --- 1. FULL DIET PLANS DATA ---
+        const dietPlansData = {
+            'south': {
+                title: "South Indian Bulking", img: "southimage.webp",
+                timeline: [
+                    { time: "08:00 AM", title: "Heavy Dosas & Eggs", desc: "3 Ghee Roast Dosas. 1 bowl Sambar. 4 egg whites, 1 whole egg.", pro: "32g", carb: "85g", fat: "18g", cal: "630" },
+                    { time: "01:00 PM", title: "Malabar Fish & Rice", desc: "200g white fish in coconut gravy. 1.5 cups brown rice. Cabbage Thoran.", pro: "48g", carb: "70g", fat: "22g", cal: "670" }
+                ]
+            },
+            'north': {
+                title: "North Indian Power", img: "north indian image.avif",
+                timeline: [
+                    { time: "08:00 AM", title: "Paneer Paratha", desc: "2 whole-wheat parathas with 100g low-fat paneer. Greek Yogurt.", pro: "38g", carb: "65g", fat: "22g", cal: "610" },
+                    { time: "01:30 PM", title: "Tandoori Chicken", desc: "250g Tandoori Chicken breast. 1 bowl Rajma. 1 Roti.", pro: "65g", carb: "60g", fat: "12g", cal: "608" }
+                ]
+            },
+            'american': {
+                title: "Western Aesthetic", img: "asianimage.avif",
+                timeline: [
+                    { time: "07:30 AM", title: "Oats & Eggs", desc: "80g rolled oats. 4 whole eggs scrambled with spinach.", pro: "35g", carb: "60g", fat: "22g", cal: "578" },
+                    { time: "12:30 PM", title: "Chicken & Sweet Potato", desc: "200g grilled chicken. 200g sweet potato. Broccoli.", pro: "65g", carb: "45g", fat: "5g", cal: "485" }
+                ]
+            }
+        };
+
+        // --- 2. MASSIVE DATABASE ---
+        const rawDatabase = [
+            { name: "Paneer Tikka (Dry)", cat: "North Indian", pro: 18, carb: 5, fat: 15 },
+            { name: "Tandoori Chicken Breast", cat: "North Indian", pro: 30, carb: 2, fat: 5 },
+            { name: "Dal Makhani", cat: "North Indian", pro: 9, carb: 20, fat: 14 },
+            { name: "Yellow Dal Tadka", cat: "North Indian", pro: 7, carb: 18, fat: 4 },
+            { name: "Chole Masala (Chickpeas)", cat: "North Indian", pro: 9, carb: 27, fat: 8 },
+            { name: "Rajma (Kidney Beans)", cat: "North Indian", pro: 8, carb: 23, fat: 5 },
+            { name: "Aloo Paratha (with Butter)", cat: "North Indian", pro: 4, carb: 35, fat: 10 },
+            { name: "Plain Roti / Chapati (1 pc)", cat: "North Indian", pro: 3, carb: 15, fat: 1 },
+            { name: "Butter Naan (1 pc)", cat: "North Indian", pro: 4, carb: 25, fat: 8 },
+            { name: "Palak Paneer", cat: "North Indian", pro: 12, carb: 8, fat: 15 },
+            { name: "Chicken Tikka Masala", cat: "North Indian", pro: 14, carb: 10, fat: 18 },
+            { name: "Plain Dosa (1 pc)", cat: "South Indian", pro: 3, carb: 29, fat: 4 },
+            { name: "Masala Dosa (1 pc)", cat: "South Indian", pro: 5, carb: 45, fat: 12 },
+            { name: "Idli (2 pcs)", cat: "South Indian", pro: 4, carb: 24, fat: 1 },
+            { name: "Sambar (1 bowl)", cat: "South Indian", pro: 5, carb: 18, fat: 3 },
+            { name: "Coconut Chutney (2 tbsp)", cat: "South Indian", pro: 1, carb: 3, fat: 10 },
+            { name: "Kerala Beef Fry", cat: "South Indian", pro: 22, carb: 5, fat: 18 },
+            { name: "Chettinad Chicken", cat: "South Indian", pro: 20, carb: 6, fat: 14 },
+            { name: "Appam (1 pc)", cat: "South Indian", pro: 2, carb: 20, fat: 1 },
+            { name: "Bisi Bele Bath", cat: "South Indian", pro: 6, carb: 30, fat: 12 },
+            { name: "Lemon Rice", cat: "South Indian", pro: 3, carb: 35, fat: 8 },
+            { name: "Grilled Chicken Breast", cat: "Meat", pro: 31, carb: 0, fat: 3.6 },
+            { name: "Boiled Egg (1 large)", cat: "Meat", pro: 6, carb: 0.5, fat: 5 },
+            { name: "Egg Whites (3 pcs)", cat: "Meat", pro: 11, carb: 0.5, fat: 0 },
+            { name: "Mutton Curry (Lean)", cat: "Meat", pro: 22, carb: 8, fat: 16 },
+            { name: "Grilled Fish (Tilapia/Basa)", cat: "Meat", pro: 26, carb: 0, fat: 3 },
+            { name: "Canned Tuna (in water)", cat: "Meat", pro: 25, carb: 0, fat: 1 },
+            { name: "Chicken Keema (Minced)", cat: "Meat", pro: 22, carb: 2, fat: 9 },
+            { name: "Firm Tofu (Pan-fried)", cat: "Vegan", pro: 10, carb: 3, fat: 6 },
+            { name: "Boiled White Rice", cat: "Vegan", pro: 2.7, carb: 28, fat: 0.3 },
+            { name: "Boiled Brown Rice", cat: "Vegan", pro: 2.6, carb: 23, fat: 0.9 },
+            { name: "Boiled Quinoa", cat: "Vegan", pro: 4.4, carb: 21, fat: 1.9 },
+            { name: "Rolled Oats (Plain)", cat: "Vegan", pro: 13, carb: 68, fat: 6.5 },
+            { name: "Sweet Potato (Baked)", cat: "Vegan", pro: 2, carb: 20, fat: 0.1 },
+            { name: "Soya Chunks (Nutrela)", cat: "Vegan", pro: 52, carb: 33, fat: 0.5 },
+            { name: "Roasted Makhana (Foxnuts)", cat: "Snacks", pro: 9, carb: 76, fat: 1 },
+            { name: "Almonds (Handful)", cat: "Snacks", pro: 6, carb: 6, fat: 14 },
+            { name: "Walnuts (Handful)", cat: "Snacks", pro: 4, carb: 4, fat: 18 },
+            { name: "Peanut Butter (2 tbsp)", cat: "Snacks", pro: 8, carb: 6, fat: 16 },
+            { name: "Roasted Chana (Chickpeas)", cat: "Snacks", pro: 18, carb: 58, fat: 6 },
+            { name: "Protein Bar (Average)", cat: "Snacks", pro: 20, carb: 22, fat: 7 },
+            { name: "Whey Protein Isolate (1 scoop)", cat: "Beverages", pro: 25, carb: 1, fat: 0.5 },
+            { name: "Coca-Cola (330ml Can)", cat: "Beverages", pro: 0, carb: 35, fat: 0 },
+            { name: "Diet Coke / Coke Zero", cat: "Beverages", pro: 0, carb: 0, fat: 0 },
+            { name: "Black Coffee (No Sugar)", cat: "Beverages", pro: 0, carb: 0, fat: 0 },
+            { name: "Filter Coffee (with Milk & Sugar)", cat: "Beverages", pro: 3, carb: 12, fat: 3 },
+            { name: "Masala Chai (with Milk & Sugar)", cat: "Beverages", pro: 3, carb: 15, fat: 4 },
+            { name: "Fresh Coconut Water", cat: "Beverages", pro: 1, carb: 9, fat: 0 }
+        ];
+
+        const database = rawDatabase.map(food => {
+            const cals = Math.round((food.pro * 4) + (food.carb * 4) + (food.fat * 9));
+            return { ...food, cal: cals };
+        });
+
+        // --- 3. UI LOGIC ---
+        const searchInput = document.getElementById('search-input');
+        const suggestionsBox = document.getElementById('search-suggestions');
+        const grid = document.getElementById('food-grid');
+        const dietPlansContainer = document.getElementById('diet-plans');
+        const chips = document.querySelectorAll('.chip');
+        const foodModal = document.getElementById('food-modal-overlay');
+        const qtyInput = document.getElementById('food-qty');
+        const unitInput = document.getElementById('food-unit');
+        
+        let currentSelectedFood = null;
+        let currentFilter = 'All';
+
+        function renderFoods(data) {
+            grid.innerHTML = '';
+            if(data.length === 0) {
+                grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center; padding: 40px 0;">No foods found.</p>`; return;
+            }
+            data.forEach(food => {
+                const card = document.createElement('div');
+                card.className = 'food-card fade-in-up';
+                card.innerHTML = `<div class="food-cat">${food.cat}</div><div class="food-name">${food.name}</div><div class="food-cals">${food.cal} <span style="font-size:0.8rem; font-weight:400; color:#555;">kcal</span></div>`;
+                card.addEventListener('click', () => openFoodModal(food));
+                grid.appendChild(card);
+            });
+        }
+
+        function updateUIState() {
+            const query = searchInput.value.trim().toLowerCase();
+            if (query === '' && currentFilter === 'All') {
+                dietPlansContainer.style.display = 'grid';
+                grid.style.display = 'none';
+                suggestionsBox.style.display = 'none';
+                return;
+            }
+            dietPlansContainer.style.display = 'none';
+            grid.style.display = 'grid';
+            
+            const filtered = database.filter(food => {
+                const matchesSearch = food.name.toLowerCase().includes(query);
+                const matchesCat = currentFilter === 'All' || food.cat === currentFilter;
+                return matchesSearch && matchesCat;
+            });
+            renderFoods(filtered);
+
+            if (query.length > 0) {
+                const suggestions = filtered.slice(0, 6);
+                suggestionsBox.innerHTML = '';
+                if(suggestions.length > 0) {
+                    suggestionsBox.style.display = 'flex';
+                    suggestions.forEach(food => {
+                        const item = document.createElement('div');
+                        item.className = 'suggestion-item';
+                        item.innerHTML = `<span class="sugg-name">${food.name}</span><span class="sugg-cat">${food.cal} kcal</span>`;
+                        item.addEventListener('click', () => {
+                            searchInput.value = food.name;
+                            suggestionsBox.style.display = 'none';
+                            updateUIState();
+                            openFoodModal(food); 
+                        });
+                        suggestionsBox.appendChild(item);
+                    });
+                } else { suggestionsBox.style.display = 'none'; }
+            } else { suggestionsBox.style.display = 'none'; }
+        }
+
+        searchInput.addEventListener('input', updateUIState);
+        document.addEventListener('click', (e) => { if (e.target !== searchInput && e.target !== suggestionsBox) suggestionsBox.style.display = 'none'; });
+
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => c.classList.remove('active-chip'));
+                chip.classList.add('active-chip');
+                currentFilter = chip.getAttribute('data-filter');
+                updateUIState();
+            });
+        });
+
+        // --- 4. DYNAMIC MODAL MATH ---
+        function updateModalMath() {
+            if(!currentSelectedFood) return;
+            const qty = parseFloat(qtyInput.value) || 0;
+            const unit = unitInput.value;
+            
+            let multiplier = qty;
+            if (unit === 'grams' || unit === 'ml') { multiplier = qty / 100; }
+            
+            const p = (currentSelectedFood.pro * multiplier).toFixed(1);
+            const c = (currentSelectedFood.carb * multiplier).toFixed(1);
+            const f = (currentSelectedFood.fat * multiplier).toFixed(1);
+            const cal = Math.round(currentSelectedFood.cal * multiplier);
+
+            document.getElementById('m-cal').innerHTML = `${cal} <span>kcal</span>`;
+            document.getElementById('m-pro').innerText = `${p}g`;
+            document.getElementById('m-carb').innerText = `${c}g`;
+            document.getElementById('m-fat').innerText = `${f}g`;
+
+            const totalMacros = parseFloat(p) + parseFloat(c) + parseFloat(f);
+            if (totalMacros > 0) {
+                document.getElementById('fill-pro').style.width = `${(p / totalMacros) * 100}%`;
+                document.getElementById('fill-carb').style.width = `${(c / totalMacros) * 100}%`;
+                document.getElementById('fill-fat').style.width = `${(f / totalMacros) * 100}%`;
+            }
+        }
+
+        qtyInput.addEventListener('input', updateModalMath);
+        unitInput.addEventListener('change', updateModalMath);
+
+        function openFoodModal(food) {
+            currentSelectedFood = food; 
+            qtyInput.value = 1; 
+            unitInput.value = 'serving'; 
+            document.getElementById('m-name').innerText = food.name;
+            document.getElementById('m-cat').innerText = food.cat;
+            updateModalMath();
+            foodModal.classList.add('open');
+        }
+
+        document.getElementById('close-food-modal').addEventListener('click', () => foodModal.classList.remove('open'));
+
+        // --- 5. LOGGING LOGIC & FAILSAFE ---
+        function showToast(foodName, meal) {
+            const toast = document.getElementById('toast');
+            toast.innerHTML = `Logged <span>${foodName}</span> to ${meal.toUpperCase()}`;
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        document.getElementById('btn-log-food').addEventListener('click', () => {
+            if (!currentSelectedFood) return;
+            const mealSelected = document.getElementById('meal-selector').value;
+            const qty = parseFloat(qtyInput.value) || 1;
+            const unit = unitInput.value;
+            
+            let multiplier = qty;
+            if (unit === 'grams' || unit === 'ml') { multiplier = qty / 100; }
+            
+            let loggedName = currentSelectedFood.name;
+            if (unit === 'serving' && qty !== 1) {
+                loggedName += ` (x${qty})`;
+            } else if (unit !== 'serving') {
+                loggedName += ` (${qty}${unit === 'grams' ? 'g' : 'ml'})`;
+            }
+            
+            const loggedFood = {
+                name: loggedName,
+                cat: currentSelectedFood.cat,
+                pro: (currentSelectedFood.pro * multiplier).toFixed(1),
+                carb: (currentSelectedFood.carb * multiplier).toFixed(1),
+                fat: (currentSelectedFood.fat * multiplier).toFixed(1),
+                cal: Math.round(currentSelectedFood.cal * multiplier)
+            };
+            
+            // CRITICAL FAILSAFE: Detects and fixes broken old arrays
+            let dailyLog = JSON.parse(localStorage.getItem('profit_diary'));
+            if (!dailyLog || Array.isArray(dailyLog) || !dailyLog.breakfast) {
+                dailyLog = { breakfast: [], lunch: [], dinner: [], snacks: [] };
+            }
+            
+            dailyLog[mealSelected].push(loggedFood);
+            localStorage.setItem('profit_diary', JSON.stringify(dailyLog));
+            
+            foodModal.classList.remove('open');
+            searchInput.value = '';
+            updateUIState();
+            
+            showToast(loggedName, mealSelected);
+        });
+
+        window.openPlanModal = function(planId) {
+            const plan = dietPlansData[planId];
+            document.getElementById('pm-img').style.backgroundImage = `url('${plan.img}')`;
+            document.getElementById('pm-title').innerText = plan.title;
+            const timelineContainer = document.getElementById('pm-timeline');
+            timelineContainer.innerHTML = ''; 
+            plan.timeline.forEach(item => {
+                timelineContainer.innerHTML += `
+                    <div class="timeline-item">
+                        <div class="time-badge">${item.time}</div>
+                        <div class="meal-title">${item.title}</div>
+                        <div class="meal-desc">${item.desc}</div>
+                        <div class="meal-macro-box">
+                            <div class="m-box-stat"><span>PRO</span>${item.pro}</div>
+                            <div class="m-box-stat"><span>CARB</span>${item.carb}</div>
+                            <div class="m-box-stat"><span>FAT</span>${item.fat}</div>
+                            <div class="m-box-stat" style="color:var(--accent-color);"><span>CAL</span>${item.cal}</div>
+                        </div>
+                    </div>`;
+            });
+            document.getElementById('plan-modal-overlay').classList.add('open');
+        }
+        document.getElementById('close-plan-modal').addEventListener('click', () => document.getElementById('plan-modal-overlay').classList.remove('open'));
+
+    </script>
+</body>
+</html>
